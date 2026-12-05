@@ -73,6 +73,38 @@ background CLI launches under this policy.
 Usage source picker:
 - Preferences → Providers → Claude → Usage source (Auto/OAuth/Web/CLI).
 
+### Multiple Team and Enterprise organizations
+
+If your Claude login belongs to several organizations, open **Settings → Providers → Claude →
+Import Claude organizations**. Sign in to claude.ai in a supported browser first. This action reads
+a fresh browser session on each import, even when saved accounts are already selected. The Claude
+desktop cookie option is also respected. To import a manually configured session instead, select
+Manual cookies and click **Import from saved cookie**.
+
+The import lists every subscription organization accessible to that session and saves a separate
+account for each organization. API-only organizations are excluded. Each saved account requests its
+own organization's session, weekly, model-specific, and available extra-usage limits. No active
+organization is changed in Claude Code or claude.ai. Organizations without readable usage show their
+own unavailable/error state while the other accounts remain visible.
+
+Importing selects the shared **Stacked** account layout so the organizations appear together in the
+menu. Each organization card uses its saved name as the heading, with the member email and plan beside
+it, so teams sharing an email remain distinguishable. All Claude accounts are included, even when
+there are more than six. You can rename or remove entries in the existing Accounts settings, or
+return to the Segmented layout in Menu Bar settings. Hide Personal Info also hides these headings. Organization cards use tighter spacing and omit pace
+prose while retaining reset times. Model-specific weekly quotas, including Fable, are hidden from the
+menu by default; enable **Show model-specific weekly usage** in Claude settings to restore them.
+The same setting controls their widget visibility; provider details retain the full quota inventory.
+Session and Weekly labels use regular weight on organization cards. Enterprise organizations appear
+after the other organizations, including in compact menus and when the Enterprise account is selected.
+
+Run the import again after joining another organization or refreshing an expired web session. When
+Claude supplies its account ID, reimporting updates credentials for that member's existing organization
+entries, preserving their labels and selection. Other saved accounts are retained. If the optional
+account profile is unavailable, only entries with the identical session and organization are reused;
+a different session is kept separate rather than guessing which member owns its limits. Session
+cookies are stored in the existing CodexBar config with restrictive file permissions.
+
 When an account-widget identity check or successful web enrichment returns an OAuth profile, its same-token email is
 retained for display even if the profile lacks the organization needed to verify widget ownership. A failed
 optional profile check leaves successful usage available. Ordinary OAuth refreshes also start one background

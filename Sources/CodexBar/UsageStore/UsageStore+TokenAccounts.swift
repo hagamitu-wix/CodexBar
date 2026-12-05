@@ -521,7 +521,7 @@ extension UsageStore {
             self.reconcileSelectedTokenAccountSnapshotBeforeRefresh(provider: provider, accounts: accounts)
             return
         }
-        let limitedAccounts = self.limitedTokenAccounts(accounts, selected: selectedAccount)
+        let limitedAccounts = self.limitedTokenAccounts(accounts, selected: selectedAccount, provider: provider)
 
         // Capture the prior per-account snapshot state so we can preserve last-good
         // data when an in-flight refresh is cancelled (e.g. menu tab switches). Without
@@ -624,8 +624,11 @@ extension UsageStore {
 
     func limitedTokenAccounts(
         _ accounts: [ProviderTokenAccount],
-        selected: ProviderTokenAccount?) -> [ProviderTokenAccount]
+        selected: ProviderTokenAccount?,
+        provider: UsageProvider? = nil) -> [ProviderTokenAccount]
     {
+        // A Claude web session can belong to more than six organizations; keep every imported membership visible.
+        if provider == .claude { return accounts }
         let limit = Self.tokenAccountMenuSnapshotLimit
         if accounts.count <= limit {
             return accounts

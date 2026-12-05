@@ -2850,3 +2850,13 @@
 "MiMo is rate limiting requests. Try again later." = "MiMo 正在限制請求頻率。請稍後再試。";
 "MiMo request failed. Try refreshing later." = "MiMo 請求失敗。請稍後嘗試重新整理。";
 "Skip cost refresh" = "略過費用重新整理";
+
+/* Claude organization import */
+"Claude organizations" = "Claude 組織";
+"Import Claude organizations" = "匯入 Claude 組織";
+"Importing organizations…" = "正在匯入組織…";
+"Imported %d organizations." = "已匯入 %d 個組織。";
+"Import every subscription organization from your Claude web session. Saves an account per organization and shows accounts together in the menu." = "從 Claude 網頁工作階段匯入所有訂閱組織。為每個組織儲存一個帳號，並在選單中一起顯示。";
+"Import from saved cookie" = "從已儲存的 Cookie 匯入";
+
+"Show model-specific weekly usage" = "顯示各模型的每週用量";

@@ -2877,3 +2877,13 @@
 "MiMo is rate limiting requests. Try again later." = "MiMo is rate limiting requests. Try again later.";
 "MiMo request failed. Try refreshing later." = "MiMo request failed. Try refreshing later.";
 "Skip cost refresh" = "Skip cost refresh";
+
+/* Claude organization import */
+"Claude organizations" = "Claude organizations";
+"Import Claude organizations" = "Import Claude organizations";
+"Importing organizations…" = "Importing organizations…";
+"Imported %d organizations." = "Imported %d organizations.";
+"Import every subscription organization from your Claude web session. Saves an account per organization and shows accounts together in the menu." = "Import every subscription organization from your Claude web session. Saves an account per organization and shows accounts together in the menu.";
+"Import from saved cookie" = "Import from saved cookie";
+
+"Show model-specific weekly usage" = "Show model-specific weekly usage";

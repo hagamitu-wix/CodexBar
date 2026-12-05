@@ -2872,3 +2872,13 @@
 "MiMo is rate limiting requests. Try again later." = "O MiMo está limitando a frequência das solicitações. Tente novamente mais tarde.";
 "MiMo request failed. Try refreshing later." = "A solicitação ao MiMo falhou. Tente atualizar mais tarde.";
 "Skip cost refresh" = "Ignorar a atualização de custos";
+
+/* Claude organization import */
+"Claude organizations" = "Organizações do Claude";
+"Import Claude organizations" = "Importar organizações do Claude";
+"Importing organizations…" = "Importando organizações…";
+"Imported %d organizations." = "%d organizações importadas.";
+"Import every subscription organization from your Claude web session. Saves an account per organization and shows accounts together in the menu." = "Importa todas as organizações com assinatura da sua sessão web do Claude. Salva uma conta por organização e mostra as contas juntas no menu.";
+"Import from saved cookie" = "Importar do cookie salvo";
+
+"Show model-specific weekly usage" = "Mostrar uso semanal por modelo";

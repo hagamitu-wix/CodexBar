@@ -2873,3 +2873,13 @@
 "MiMo is rate limiting requests. Try again later." = "MiMo ограничивает частоту запросов. Повторите попытку позже.";
 "MiMo request failed. Try refreshing later." = "Запрос к MiMo не выполнен. Попробуйте обновить позже.";
 "Skip cost refresh" = "Пропустить обновление стоимости";
+
+/* Claude organization import */
+"Claude organizations" = "Организации Claude";
+"Import Claude organizations" = "Импортировать организации Claude";
+"Importing organizations…" = "Импорт организаций…";
+"Imported %d organizations." = "Импортировано организаций: %d.";
+"Import every subscription organization from your Claude web session. Saves an account per organization and shows accounts together in the menu." = "Импортирует все организации с подпиской из веб-сеанса Claude. Сохраняет отдельную учётную запись для каждой организации и показывает их вместе в меню.";
+"Import from saved cookie" = "Импортировать из сохранённого cookie";
+
+"Show model-specific weekly usage" = "Показывать недельное использование по моделям";

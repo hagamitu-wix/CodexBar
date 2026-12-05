@@ -128,8 +128,8 @@ struct ClaudeProviderImplementation: ProviderImplementation {
                 onAppearWhenEnabled: nil),
             ProviderSettingsToggleDescriptor(
                 id: "claude-model-scoped-weekly-usage-visible",
-                title: "Show model-specific weekly usage in widgets",
-                subtitle: "Shows model-specific Claude quotas, such as Fable, in desktop widgets.",
+                title: "Show model-specific weekly usage",
+                subtitle: "",
                 binding: context.binding(\.claudeModelScopedWeeklyUsageVisible),
                 statusText: nil,
                 actions: [],
@@ -297,6 +297,31 @@ struct ClaudeProviderImplementation: ProviderImplementation {
                     return ProviderCookieSourceUI.cachedTrailingText(provider: .claude)
                 }),
         ]
+    }
+
+    @MainActor
+    func settingsActions(context: ProviderSettingsContext) -> [ProviderSettingsActionsDescriptor] {
+        [ProviderSettingsActionsDescriptor(
+            id: "claude-organizations",
+            title: "Claude organizations",
+            subtitle: context.statusText(ClaudeOrganizationImport.statusID)
+                ?? "Import every subscription organization from your Claude web session. "
+                + "Saves an account per organization and shows accounts together in the menu.",
+            actions: [
+                ProviderSettingsActionDescriptor(
+                    id: "claude-import-organizations",
+                    title: "Import Claude organizations",
+                    style: .bordered,
+                    isVisible: nil,
+                    perform: { await ClaudeOrganizationImport.perform(context: context) }),
+                ProviderSettingsActionDescriptor(
+                    id: "claude-import-organizations-manual",
+                    title: "Import from saved cookie",
+                    style: .bordered,
+                    isVisible: { context.settings.claudeCookieSource == .manual },
+                    perform: { await ClaudeOrganizationImport.perform(context: context, source: .manual) }),
+            ],
+            isVisible: { context.settings.claudeCookieSource != .off })]
     }
 
     @MainActor

@@ -2876,3 +2876,13 @@
 "MiMo is rate limiting requests. Try again later." = "يفرض MiMo حدًا على عدد الطلبات. حاول لاحقًا.";
 "MiMo request failed. Try refreshing later." = "فشل طلب MiMo. حاول التحديث لاحقًا.";
 "Skip cost refresh" = "تخطي تحديث التكلفة";
+
+/* Claude organization import */
+"Claude organizations" = "مؤسسات Claude";
+"Import Claude organizations" = "استيراد مؤسسات Claude";
+"Importing organizations…" = "جارٍ استيراد المؤسسات…";
+"Imported %d organizations." = "تم استيراد %d من المؤسسات.";
+"Import every subscription organization from your Claude web session. Saves an account per organization and shows accounts together in the menu." = "استورد جميع مؤسسات الاشتراك من جلسة Claude على الويب. يُحفظ حساب لكل مؤسسة وتُعرض الحسابات معًا في القائمة.";
+"Import from saved cookie" = "استيراد من ملف تعريف ارتباط محفوظ";
+
+"Show model-specific weekly usage" = "إظهار الاستخدام الأسبوعي لكل نموذج";
