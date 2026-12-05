@@ -57,7 +57,8 @@ extension StatusItemController {
         let activeIndex = self.settings.tokenAccountsData(for: provider)?.clampedActiveIndex() ?? 0
         let showAll = self.settings.multiAccountMenuLayout == .stacked
         let displayAccounts = showAll
-            ? self.store.limitedTokenAccounts(accounts, selected: self.settings.selectedTokenAccount(for: provider))
+            ? self.store.limitedTokenAccounts(
+                accounts, selected: self.settings.selectedTokenAccount(for: provider), provider: provider)
             : accounts
         let snapshots = showAll
             ? self.tokenAccountSnapshots(for: provider, matching: displayAccounts)
@@ -78,7 +79,8 @@ extension StatusItemController {
         for snapshot in self.store.validTokenAccountSnapshots(provider: provider, accounts: accounts) {
             snapshotsByID[snapshot.account.id] = snapshot
         }
-        return accounts.compactMap { snapshotsByID[$0.id] }
+        return ClaudeOrganizationPresentation.orderedSnapshots(
+            accounts.compactMap { snapshotsByID[$0.id] }, provider: provider)
     }
 
     func codexAccountMenuDisplay(for provider: UsageProvider) -> CodexAccountMenuDisplay? {

@@ -2793,3 +2793,13 @@
 "Leave blank to use the default name." = "空欄にするとデフォルトの名前を使用します。";
 "Rewards" = "報酬";
 "Reward expiry" = "報酬の有効期限";
+
+/* Claude organization import */
+"Claude organizations" = "Claude の組織";
+"Import Claude organizations" = "Claude の組織をインポート";
+"Importing organizations…" = "組織をインポート中…";
+"Imported %d organizations." = "%d 件の組織をインポートしました。";
+"Import every subscription organization from your Claude web session. Saves an account per organization and shows accounts together in the menu." = "Claude のウェブセッションからすべてのサブスクリプション組織をインポートします。組織ごとにアカウントを保存し、メニューにまとめて表示します。";
+"Import from saved cookie" = "保存済み Cookie からインポート";
+
+"Show model-specific weekly usage" = "モデル別の週間使用量を表示";

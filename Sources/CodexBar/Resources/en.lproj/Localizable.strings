@@ -2798,3 +2798,13 @@
 "Leave blank to use the default name." = "Leave blank to use the default name.";
 "Rewards" = "Rewards";
 "Reward expiry" = "Reward expiry";
+
+/* Claude organization import */
+"Claude organizations" = "Claude organizations";
+"Import Claude organizations" = "Import Claude organizations";
+"Importing organizations…" = "Importing organizations…";
+"Imported %d organizations." = "Imported %d organizations.";
+"Import every subscription organization from your Claude web session. Saves an account per organization and shows accounts together in the menu." = "Import every subscription organization from your Claude web session. Saves an account per organization and shows accounts together in the menu.";
+"Import from saved cookie" = "Import from saved cookie";
+
+"Show model-specific weekly usage" = "Show model-specific weekly usage";

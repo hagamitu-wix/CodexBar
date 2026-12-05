@@ -2761,3 +2761,13 @@
 "Leave blank to use the default name." = "기본 이름을 사용하려면 비워 두세요.";
 "Rewards" = "보상";
 "Reward expiry" = "보상 만료일";
+
+/* Claude organization import */
+"Claude organizations" = "Claude 조직";
+"Import Claude organizations" = "Claude 조직 가져오기";
+"Importing organizations…" = "조직을 가져오는 중…";
+"Imported %d organizations." = "조직 %d개를 가져왔습니다.";
+"Import every subscription organization from your Claude web session. Saves an account per organization and shows accounts together in the menu." = "Claude 웹 세션에서 모든 구독 조직을 가져옵니다. 조직별 계정을 저장하고 메뉴에 계정을 함께 표시합니다.";
+"Import from saved cookie" = "저장된 쿠키에서 가져오기";
+
+"Show model-specific weekly usage" = "모델별 주간 사용량 표시";

@@ -8,6 +8,7 @@ extension UsageMenuCardView.Model {
         })
         return MenuCardHeightFingerprint.join([
             "section=\(section)",
+            "compactOrganization=\(self.compactOrganizationCard)",
             "provider=\(self.provider.rawValue)",
             "localization=\(codexBarLocalizationSignature())",
             MenuCardHeightFingerprint.field("name", self.providerName),

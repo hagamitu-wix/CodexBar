@@ -2785,3 +2785,13 @@
 "Leave blank to use the default name." = "留空以使用默认名称。";
 "Rewards" = "奖励";
 "Reward expiry" = "奖励到期日期";
+
+/* Claude organization import */
+"Claude organizations" = "Claude 组织";
+"Import Claude organizations" = "导入 Claude 组织";
+"Importing organizations…" = "正在导入组织…";
+"Imported %d organizations." = "已导入 %d 个组织。";
+"Import every subscription organization from your Claude web session. Saves an account per organization and shows accounts together in the menu." = "从 Claude 网页会话导入所有订阅组织。为每个组织保存一个账户，并在菜单中一起显示。";
+"Import from saved cookie" = "从已保存的 Cookie 导入";
+
+"Show model-specific weekly usage" = "显示各模型的每周用量";
