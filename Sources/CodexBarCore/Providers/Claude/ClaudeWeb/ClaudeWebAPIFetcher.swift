@@ -148,6 +148,18 @@ public enum ClaudeWebAPIFetcher {
         }
     }
 
+    public struct OrganizationDiscovery: Sendable {
+        public let organizations: [OrganizationInfo]
+        public let session: SessionKeyInfo
+        public let accountID: String?
+
+        public init(organizations: [OrganizationInfo], session: SessionKeyInfo, accountID: String?) {
+            self.organizations = organizations
+            self.session = session
+            self.accountID = accountID
+        }
+    }
+
     public enum FetchError: LocalizedError, Sendable {
         case noSessionKeyFound
         case noDesktopSessionKeyFound
@@ -263,6 +275,34 @@ public enum ClaudeWebAPIFetcher {
 
 extension ClaudeWebAPIFetcher {
     // MARK: - Public API
+
+    /// Lists subscription organizations without changing the active organization on claude.ai.
+    public static func discoverOrganizations(using session: SessionKeyInfo) async throws -> OrganizationDiscovery {
+        let renewalTracker = ClaudeWebSessionKeyRenewalTracker(initialSessionKey: session.key)
+        let responses = try await self.fetchOrganizations(
+            sessionKey: session.key,
+            renewalTracker: renewalTracker)
+        var seen = Set<String>()
+        let organizations = responses.filter { !$0.isApiOnly }.compactMap { response -> OrganizationInfo? in
+            let id = response.uuid.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !id.isEmpty, seen.insert(id).inserted else { return nil }
+            let info = self.organizationInfo(from: response)
+            return OrganizationInfo(id: id, name: info.name)
+        }
+        guard !organizations.isEmpty else { throw FetchError.noOrganization }
+        let account = try await self.fetchAccountInfo(
+            sessionKey: renewalTracker.sessionKey,
+            orgId: nil,
+            renewalTracker: renewalTracker)
+        try Task.checkCancellation()
+        return OrganizationDiscovery(
+            organizations: organizations,
+            session: SessionKeyInfo(
+                key: renewalTracker.sessionKey,
+                sourceLabel: session.sourceLabel,
+                cookieCount: session.cookieCount),
+            accountID: account?.accountID)
+    }
 
     #if os(macOS)
     /// Attempts to fetch Claude usage data using cookies extracted from browsers.
@@ -508,9 +548,12 @@ extension ClaudeWebAPIFetcher {
     #if os(macOS)
     public static func sessionKeyInfo(
         browserDetection: BrowserDetection,
+        useDesktopCookies: Bool? = nil,
         logger: ((String) -> Void)? = nil) throws -> SessionKeyInfo
     {
-        try self.extractSessionKeyInfo(browserDetection: browserDetection, logger: logger)
+        try ClaudeWebSessionKeyImport.$desktopApp.withValue(useDesktopCookies ?? ClaudeWebSessionKeyImport.desktopApp) {
+            try self.extractSessionKeyInfo(browserDetection: browserDetection, logger: logger)
+        }
     }
     #endif
 
@@ -597,6 +640,18 @@ extension ClaudeWebAPIFetcher {
         logger: ((String) -> Void)? = nil,
         renewalTracker: ClaudeWebSessionKeyRenewalTracker? = nil) async throws -> OrganizationInfo
     {
+        let organizations = try await self.fetchOrganizations(
+            sessionKey: sessionKey,
+            logger: logger,
+            renewalTracker: renewalTracker)
+        return try self.selectOrganization(organizations, targetOrganizationID: targetOrganizationID)
+    }
+
+    private static func fetchOrganizations(
+        sessionKey: String,
+        logger: ((String) -> Void)? = nil,
+        renewalTracker: ClaudeWebSessionKeyRenewalTracker? = nil) async throws -> [ClaudeWebOrganizationResponse]
+    {
         let url = URL(string: "\(baseURL)/organizations")!
         var request = URLRequest(url: url)
         request.setValue("sessionKey=\(sessionKey)", forHTTPHeaderField: "Cookie")
@@ -614,7 +669,7 @@ extension ClaudeWebAPIFetcher {
         logger?("Organizations API status: \(httpResponse.statusCode)")
 
         if httpResponse.statusCode == 200 {
-            return try self.parseOrganizationResponse(data, targetOrganizationID: targetOrganizationID)
+            return try self.decodeOrganizations(data)
         }
         throw self.fetchError(response: httpResponse, data: data)
     }
@@ -807,9 +862,20 @@ extension ClaudeWebAPIFetcher {
         _ data: Data,
         targetOrganizationID: String? = nil) throws -> OrganizationInfo
     {
+        try self.selectOrganization(self.decodeOrganizations(data), targetOrganizationID: targetOrganizationID)
+    }
+
+    private static func decodeOrganizations(_ data: Data) throws -> [ClaudeWebOrganizationResponse] {
         guard let organizations = try? JSONDecoder().decode([ClaudeWebOrganizationResponse].self, from: data) else {
             throw FetchError.invalidResponse
         }
+        return organizations
+    }
+
+    private static func selectOrganization(
+        _ organizations: [ClaudeWebOrganizationResponse],
+        targetOrganizationID: String?) throws -> OrganizationInfo
+    {
         if let targetOrganizationID = targetOrganizationID?.trimmingCharacters(in: .whitespacesAndNewlines),
            !targetOrganizationID.isEmpty
         {
@@ -836,18 +902,22 @@ extension ClaudeWebAPIFetcher {
     public struct WebAccountInfo: Sendable {
         public let email: String?
         public let loginMethod: String?
+        public let accountID: String?
 
-        public init(email: String?, loginMethod: String?) {
+        public init(email: String?, loginMethod: String?, accountID: String? = nil) {
             self.email = email
             self.loginMethod = loginMethod
+            self.accountID = accountID
         }
     }
 
     private struct AccountResponse: Decodable {
+        let uuid: String?
         let emailAddress: String?
         let memberships: [Membership]?
 
         enum CodingKeys: String, CodingKey {
+            case uuid
             case emailAddress = "email_address"
             case memberships
         }
@@ -915,7 +985,8 @@ extension ClaudeWebAPIFetcher {
             rateLimitTier: membership?.organization.rateLimitTier,
             billingType: membership?.organization.billingType,
             seatTier: membership?.seatTier)
-        return WebAccountInfo(email: email, loginMethod: plan)
+        let accountID = response.uuid?.trimmingCharacters(in: .whitespacesAndNewlines)
+        return WebAccountInfo(email: email, loginMethod: plan, accountID: accountID?.isEmpty == false ? accountID : nil)
     }
 
     private static func selectMembership(

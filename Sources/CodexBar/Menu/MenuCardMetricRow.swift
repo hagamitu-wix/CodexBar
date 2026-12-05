@@ -8,6 +8,7 @@ struct MetricRow: View {
     let progressColor: Color
     var isRetainedMeasurement = false
     var compact = false
+    var compactDetails = false
     @Environment(\.menuItemHighlighted) private var isHighlighted
 
     /// Synthetic credit lanes refresh independently of quota measurements.
@@ -19,7 +20,7 @@ struct MetricRow: View {
     var body: some View {
         let presentation = self.metric.linePresentation(title: self.title)
         let layoutPresentation = self.layoutMetric.linePresentation(title: self.title)
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: self.compactDetails ? 3 : 6) {
             if let statusText = self.metric.statusText {
                 Text(self.title)
                     .font(.body)
@@ -36,7 +37,9 @@ struct MetricRow: View {
                     layoutResetText: self.compact ? nil : layoutPresentation.resetText,
                     isHighlighted: self.isHighlighted,
                     percentText: self.metric.percentLabel,
-                    layoutPercentText: self.layoutMetric.percentLabel)
+                    layoutPercentText: self.layoutMetric.percentLabel,
+                    titleWeight: self.compactDetails && ["primary", "secondary"].contains(self.metric.id)
+                        ? .regular : .medium)
                 UsageProgressBar(
                     percent: self.metric.percent,
                     tint: self.barTint,
@@ -46,7 +49,7 @@ struct MetricRow: View {
                     warningMarkerPercents: self.metric.warningMarkerPercents,
                     workdayMarkerPercents: self.metric.workdayMarkerPercents,
                     workdayTickAppearance: self.metric.workdayTickAppearance)
-                if !self.compact, let layoutMetaText = layoutPresentation.metaText {
+                if !self.compact, !self.compactDetails, let layoutMetaText = layoutPresentation.metaText {
                     self.layoutPreservingText(
                         presentation.metaText,
                         layoutText: layoutMetaText,

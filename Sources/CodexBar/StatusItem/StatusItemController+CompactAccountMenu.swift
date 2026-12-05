@@ -13,7 +13,8 @@ extension StatusItemController {
         AccountMenuLayoutPlanner.plan(
             accounts: accounts,
             expandedAccountIDs: self.compactAccountExpandedIDs,
-            healthyTailExpanded: self.compactAccountExpandedHealthyTailProviders.contains(provider.instanceID),
+            healthyTailExpanded: provider == .claude ||
+                self.compactAccountExpandedHealthyTailProviders.contains(provider.instanceID),
             hiddenMetricIDs: Set(self.settings.hiddenUsageItemIDs(for: provider).compactMap(\.metricID)))
     }
 
@@ -112,7 +113,9 @@ extension StatusItemController {
         let accountsByID = Dictionary(uniqueKeysWithValues: rendering.accounts.map { ($0.id, $0) })
         let progressColor = UsageMenuCardView.Model.progressColor(for: provider)
         var previousRowWasCard = false
-        for (index, row) in plan.rows.enumerated() {
+        let rows = ClaudeOrganizationPresentation.orderedRows(
+            plan.rows, accounts: rendering.accounts, provider: provider)
+        for (index, row) in rows.enumerated() {
             switch row {
             case let .card(accountID):
                 guard let account = accountsByID[accountID],

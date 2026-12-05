@@ -173,6 +173,7 @@ struct UsageMenuCardView: View {
         }
 
         let provider: UsageProvider
+        var compactOrganizationCard = false
         var providerName: String
         var email: String
         var accountIdentityFingerprint: String?
@@ -231,7 +232,7 @@ struct UsageMenuCardView: View {
 
             if Self.hasDetails(for: liveModel) {
                 Divider()
-                    .padding(.top, UsageMenuCardLayout.headerContentSpacing)
+                    .padding(.top, liveModel.compactOrganizationCard ? 3 : UsageMenuCardLayout.headerContentSpacing)
                     .padding(.bottom, Self.dividerBottomPadding(for: liveModel))
             }
 
@@ -270,7 +271,7 @@ struct UsageMenuCardView: View {
                 let hasProviderCost = liveModel.providerCost != nil
                 let hasCost = liveModel.tokenUsage != nil || hasProviderCost
 
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: liveModel.compactOrganizationCard ? 6 : 12) {
                     if hasUsage, !liveModel.creditsOnlyInlineUsageDashboard {
                         UsageMenuCardUsageContentView(
                             model: liveModel,
@@ -339,6 +340,7 @@ struct UsageMenuCardView: View {
     }
 
     static func dividerBottomPadding(for model: Model) -> CGFloat {
+        if model.compactOrganizationCard { return 4 }
         if model.usesStackedDetailLayout, model.hasUsageContent {
             return UsageMenuCardLayout.postHeaderDividerContentSpacing
         }
@@ -654,12 +656,13 @@ private struct UsageMenuCardUsageContentView: View {
                 title: UsageMenuCardView.popupMetricTitle(provider: self.model.provider, metric: metric),
                 progressColor: self.model.progressColor,
                 isRetainedMeasurement: self.model.showsRetainedMeasurement,
-                compact: self.compactMetrics)
+                compact: self.compactMetrics,
+                compactDetails: self.model.compactOrganizationCard)
         }
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: self.model.compactOrganizationCard ? 6 : 12) {
             if let split = self.doubaoSplitMetrics {
                 if !split.coding.isEmpty {
                     self.groupHeader("Coding Plan")
