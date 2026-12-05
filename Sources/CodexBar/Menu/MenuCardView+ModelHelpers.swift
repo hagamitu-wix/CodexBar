@@ -974,6 +974,9 @@ extension UsageMenuCardView.Model {
         {
             visibleRateWindows.removeAll(where: Self.isClaudeDailyRoutinesRateWindow)
         }
+        if input.provider == .claude, !input.showsAllUsageLanes, !input.claudeModelScopedWeeklyUsageVisible {
+            visibleRateWindows.removeAll { $0.id.hasPrefix("claude-weekly-scoped-") }
+        }
         return visibleRateWindows.map { namedWindow in
             let paceDetail = Self.extraRateWindowPaceDetail(
                 provider: input.provider,

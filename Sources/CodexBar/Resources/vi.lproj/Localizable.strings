@@ -2794,3 +2794,13 @@
 "Leave blank to use the default name." = "Để trống để dùng tên mặc định.";
 "Rewards" = "Phần thưởng";
 "Reward expiry" = "Ngày hết hạn phần thưởng";
+
+/* Claude organization import */
+"Claude organizations" = "Tổ chức Claude";
+"Import Claude organizations" = "Nhập tổ chức Claude";
+"Importing organizations…" = "Đang nhập tổ chức…";
+"Imported %d organizations." = "Đã nhập %d tổ chức.";
+"Import every subscription organization from your Claude web session. Saves an account per organization and shows accounts together in the menu." = "Nhập tất cả tổ chức có gói đăng ký từ phiên web Claude của bạn. Lưu một tài khoản cho mỗi tổ chức và hiển thị các tài khoản cùng nhau trong menu.";
+"Import from saved cookie" = "Nhập từ cookie đã lưu";
+
+"Show model-specific weekly usage" = "Hiển thị mức sử dụng hằng tuần theo mô hình";

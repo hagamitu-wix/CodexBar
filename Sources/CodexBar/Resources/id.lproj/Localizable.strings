@@ -2795,3 +2795,13 @@
 "Leave blank to use the default name." = "Biarkan kosong untuk menggunakan nama bawaan.";
 "Rewards" = "Hadiah";
 "Reward expiry" = "Kedaluwarsa hadiah";
+
+/* Claude organization import */
+"Claude organizations" = "Organisasi Claude";
+"Import Claude organizations" = "Impor organisasi Claude";
+"Importing organizations…" = "Mengimpor organisasi…";
+"Imported %d organizations." = "%d organisasi diimpor.";
+"Import every subscription organization from your Claude web session. Saves an account per organization and shows accounts together in the menu." = "Impor semua organisasi berlangganan dari sesi web Claude Anda. Menyimpan satu akun per organisasi dan menampilkan akun bersama dalam menu.";
+"Import from saved cookie" = "Impor dari cookie tersimpan";
+
+"Show model-specific weekly usage" = "Tampilkan penggunaan mingguan per model";

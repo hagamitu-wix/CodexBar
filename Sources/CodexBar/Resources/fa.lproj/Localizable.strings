@@ -2797,3 +2797,13 @@
 "Leave blank to use the default name." = "برای استفاده از نام پیش‌فرض، این قسمت را خالی بگذارید.";
 "Rewards" = "پاداش‌ها";
 "Reward expiry" = "انقضای پاداش‌ها";
+
+/* Claude organization import */
+"Claude organizations" = "سازمان‌های Claude";
+"Import Claude organizations" = "وارد کردن سازمان‌های Claude";
+"Importing organizations…" = "در حال وارد کردن سازمان‌ها…";
+"Imported %d organizations." = "%d سازمان وارد شد.";
+"Import every subscription organization from your Claude web session. Saves an account per organization and shows accounts together in the menu." = "همه سازمان‌های اشتراک را از نشست وب Claude وارد کنید. برای هر سازمان یک حساب ذخیره می‌شود و حساب‌ها با هم در منو نمایش داده می‌شوند.";
+"Import from saved cookie" = "وارد کردن از کوکی ذخیره‌شده";
+
+"Show model-specific weekly usage" = "نمایش مصرف هفتگی هر مدل";

@@ -29,6 +29,7 @@ struct MetricRowHeader: View {
     let resetText: String?
     let layoutResetText: String?
     let isHighlighted: Bool
+    var titleWeight: Font.Weight = .medium
 
     var body: some View {
         if let layoutResetText {
@@ -70,7 +71,7 @@ struct MetricRowHeader: View {
     private func titleLabel(_ title: String) -> some View {
         Text(title)
             .font(.body)
-            .fontWeight(.medium)
+            .fontWeight(self.titleWeight)
             .lineLimit(1)
     }
 

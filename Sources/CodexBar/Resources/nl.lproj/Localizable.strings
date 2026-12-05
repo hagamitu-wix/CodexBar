@@ -2790,3 +2790,13 @@
 "Leave blank to use the default name." = "Laat dit veld leeg om de standaardnaam te gebruiken.";
 "Rewards" = "Beloningen";
 "Reward expiry" = "Vervaldatum beloningen";
+
+/* Claude organization import */
+"Claude organizations" = "Claude-organisaties";
+"Import Claude organizations" = "Claude-organisaties importeren";
+"Importing organizations…" = "Organisaties importeren…";
+"Imported %d organizations." = "%d organisaties geïmporteerd.";
+"Import every subscription organization from your Claude web session. Saves an account per organization and shows accounts together in the menu." = "Importeert alle abonnementsorganisaties uit je Claude-websessie. Slaat een account per organisatie op en toont de accounts samen in het menu.";
+"Import from saved cookie" = "Importeren uit opgeslagen cookie";
+
+"Show model-specific weekly usage" = "Wekelijks gebruik per model tonen";

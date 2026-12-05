@@ -2796,3 +2796,13 @@
 "Leave blank to use the default name." = "Pozostaw puste, aby użyć domyślnej nazwy.";
 "Rewards" = "Nagrody";
 "Reward expiry" = "Wygaśnięcie nagród";
+
+/* Claude organization import */
+"Claude organizations" = "Organizacje Claude";
+"Import Claude organizations" = "Importuj organizacje Claude";
+"Importing organizations…" = "Importowanie organizacji…";
+"Imported %d organizations." = "Zaimportowano %d organizacji.";
+"Import every subscription organization from your Claude web session. Saves an account per organization and shows accounts together in the menu." = "Importuje wszystkie organizacje z subskrypcją z sesji internetowej Claude. Zapisuje konto dla każdej organizacji i wyświetla konta razem w menu.";
+"Import from saved cookie" = "Importuj z zapisanego pliku cookie";
+
+"Show model-specific weekly usage" = "Pokaż tygodniowe użycie według modelu";

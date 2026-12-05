@@ -2797,3 +2797,13 @@
 "Leave blank to use the default name." = "اتركه فارغًا لاستخدام الاسم الافتراضي.";
 "Rewards" = "المكافآت";
 "Reward expiry" = "انتهاء صلاحية المكافآت";
+
+/* Claude organization import */
+"Claude organizations" = "مؤسسات Claude";
+"Import Claude organizations" = "استيراد مؤسسات Claude";
+"Importing organizations…" = "جارٍ استيراد المؤسسات…";
+"Imported %d organizations." = "تم استيراد %d من المؤسسات.";
+"Import every subscription organization from your Claude web session. Saves an account per organization and shows accounts together in the menu." = "استورد جميع مؤسسات الاشتراك من جلسة Claude على الويب. يُحفظ حساب لكل مؤسسة وتُعرض الحسابات معًا في القائمة.";
+"Import from saved cookie" = "استيراد من ملف تعريف ارتباط محفوظ";
+
+"Show model-specific weekly usage" = "إظهار الاستخدام الأسبوعي لكل نموذج";
